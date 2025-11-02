@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Theme Colors - Teal (default) */
+    --theme-primary: 174 70% 50%;
+    --theme-primary-light: 174 60% 65%;
+    --theme-background: 174 35% 97%;
+    --theme-surface: 174 25% 98%;
+    
+    --background: var(--theme-background);
+    --foreground: 220 15% 20%;
+    --card: var(--theme-surface);
+    --card-foreground: 220 15% 20%;
+    --primary: var(--theme-primary);
+    --primary-foreground: 0 0% 100%;
+    --accent: var(--theme-primary-light);
+    --accent-foreground: 0 0% 100%;
+    --muted: 220 15% 90%;
+    --muted-foreground: 220 15% 40%;
+    --border: 220 15% 85%;
+    --radius: 1rem;
+    
+    /* Transition speed */
+    --transition-duration: 500ms;
+  }
+
+  /* Theme variants */
+  [data-theme="teal"] {
+    --theme-primary: 174 70% 50%;
+    --theme-primary-light: 174 60% 65%;
+    --theme-background: 174 35% 97%;
+    --theme-surface: 174 25% 98%;
+  }
+  
+  [data-theme="purple"] {
+    --theme-primary: 270 70% 60%;
+    --theme-primary-light: 270 60% 70%;
+    --theme-background: 270 35% 97%;
+    --theme-surface: 270 25% 98%;
+  }
+  
+  [data-theme="orange"] {
+    --theme-primary: 25 90% 60%;
+    --theme-primary-light: 25 85% 70%;
+    --theme-background: 25 45% 97%;
+    --theme-surface: 25 35% 98%;
+  }
+  
+  [data-theme="cyan"] {
+    --theme-primary: 190 80% 50%;
+    --theme-primary-light: 190 70% 65%;
+    --theme-background: 190 40% 97%;
+    --theme-surface: 190 30% 98%;
+  }
+  
+  [data-theme="lime"] {
+    --theme-primary: 80 70% 50%;
+    --theme-primary-light: 80 60% 65%;
+    --theme-background: 80 40% 97%;
+    --theme-surface: 80 30% 98%;
+  }
+  
+  [data-theme="pink"] {
+    --theme-primary: 330 80% 60%;
+    --theme-primary-light: 330 70% 70%;
+    --theme-background: 330 40% 97%;
+    --theme-surface: 330 30% 98%;
+  }
+  
+  /* Work mode - slightly warmer tones */
+  [data-mode="work"] {
+    filter: brightness(1);
+  }
+  
+  /* Break mode - cooler, more relaxed tones */
+  [data-mode="break"] {
+    filter: brightness(1.02) saturate(0.95);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border transition-colors duration-500;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  
+  html, body, #root {
+    @apply h-full w-full;
+  }
+}
+
+@layer utilities {
+  .timer-text {
+    @apply text-[clamp(4rem,20vw,12rem)] font-bold leading-none tracking-tighter;
+    font-variant-numeric: tabular-nums;
+  }
+  
+  .pulse-ring {
+    animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  
+  @keyframes pulse-ring {
+    0%, 100% {
+      opacity: 0.3;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.1;
+      transform: scale(1.05);
+    }
+  }
+}
